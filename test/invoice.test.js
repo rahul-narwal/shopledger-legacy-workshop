@@ -32,3 +32,11 @@ test('invoice applies the SAVE10 cap and matches the checkout total', function (
   assert.equal(figures.discount, 150);
   assert.equal(figures.total, 2194.5);
 });
+
+test('renders an invoice using the shop configuration', function () {
+  var html = invoice.render(order([
+    { name: 'Rice', hsn: '1006', price: 640, qty: 1 }
+  ], '', { subtotal: 640, discount: 0, tax: 32, total: 672 }));
+  assert.match(html, /Corner Shop Kirana/);
+  assert.match(html, /672\.00/);
+});
